@@ -1,0 +1,10 @@
+{
+  "name": "日語通 AI（NihongoGo AI）｜零基礎到 N1 語音學習系統",
+  "short_name": "日語通AI",
+  "description": "專為手機與平板打造的零基礎到 JLPT N1 語音互動日文學習系統",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#2b4c7e",
+  "lang": "zh-Hant"
+}

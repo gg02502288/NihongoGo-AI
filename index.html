@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2b4c7e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>日語通 AI（NihongoGo AI）｜零基礎到 N1 語音日文學習系統</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Tablet / Desktop Sidebar -->
+    <aside class="sidebar" aria-label="主導覽列">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">あ</div>
+        <div class="brand-text">
+          <span class="brand-title">日語通 AI</span>
+          <span class="brand-sub">零基礎到 N1 語音教室</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">學習首頁</span>
+        </button>
+        <button class="nav-item" data-view="roadmap">
+          <span class="nav-icon">🗺️</span>
+          <span class="nav-label">系統路線圖</span>
+        </button>
+        <button class="nav-item" data-view="kana">
+          <span class="nav-icon">あ</span>
+          <span class="nav-label">五十音 & 手寫</span>
+        </button>
+        <button class="nav-item" data-view="lessons">
+          <span class="nav-icon">📖</span>
+          <span class="nav-label">分級課程 (N5~N1)</span>
+        </button>
+        <button class="nav-item" data-view="quiz">
+          <span class="nav-icon">🏆</span>
+          <span class="nav-label">晉級考 & 測驗</span>
+        </button>
+        <button class="nav-item" data-view="tutor">
+          <span class="nav-icon">🤖</span>
+          <span class="nav-label">AI 日文家教</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="voice-speed-box">
+          <label for="global-speed-select">🔊 語音朗讀速度</label>
+          <select id="global-speed-select" class="select-input">
+            <option value="0.6">0.6x（極慢・初學聽細節）</option>
+            <option value="0.8" selected>0.8x（適中・推薦）</option>
+            <option value="1.0">1.0x（正常語速）</option>
+          </select>
+        </div>
+        <button id="open-settings-btn" class="btn btn-outline btn-full">
+          ⚙️ 語音與 AI 設定
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Mobile / Tablet Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="topbar-logo" aria-hidden="true">あ</span>
+          <div>
+            <h1 id="topbar-title" class="topbar-title">學習首頁</h1>
+            <p id="topbar-subtitle" class="topbar-subtitle">每天 15 分鐘，從零開始開口說日文</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="toggle-romaji-btn" class="icon-pill-btn" title="隱藏或顯示羅馬拼音（脫離拐杖訓練）">
+            <span id="romaji-toggle-label">🔤 拼音開</span>
+          </button>
+          <button id="mobile-speed-btn" class="icon-pill-btn" title="切換語速">
+            🔊 <span id="mobile-speed-label">0.8x</span>
+          </button>
+          <button id="mobile-settings-btn" class="icon-pill-btn" title="設定" aria-label="開啟設定">
+            ⚙️
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <main id="main-content" class="main-content" tabindex="-1">
+        <!-- Rendered by js/app.js -->
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="行動版底部導覽">
+      <button class="bottom-nav-item active" data-view="dashboard">
+        <span class="bottom-nav-icon">🏠</span>
+        <span class="bottom-nav-label">首頁</span>
+      </button>
+      <button class="bottom-nav-item" data-view="kana">
+        <span class="bottom-nav-icon">あ</span>
+        <span class="bottom-nav-label">五十音</span>
+      </button>
+      <button class="bottom-nav-item" data-view="lessons">
+        <span class="bottom-nav-icon">📖</span>
+        <span class="bottom-nav-label">課程</span>
+      </button>
+      <button class="bottom-nav-item" data-view="quiz">
+        <span class="bottom-nav-icon">🎯</span>
+        <span class="bottom-nav-label">測驗</span>
+      </button>
+      <button class="bottom-nav-item" data-view="tutor">
+        <span class="bottom-nav-icon">🤖</span>
+        <span class="bottom-nav-label">AI家教</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settings-modal-title">⚙️ 系統設定（語音與 AI 家教）</h2>
+        <button id="close-settings-btn" class="close-btn" aria-label="關閉設定">✕</button>
+      </div>
+      <div class="modal-body">
+        <section class="settings-section">
+          <h3>🔊 日文語音設定</h3>
+          <div class="form-group">
+            <label for="voice-select">選擇日文語音（系統可用語音）</label>
+            <select id="voice-select" class="select-input"></select>
+            <p class="form-hint">若在手機/平板使用，系統會自動挑選最自然的日文語音。</p>
+          </div>
+          <div class="form-group">
+            <label for="modal-speed-select">預設朗讀速度</label>
+            <select id="modal-speed-select" class="select-input">
+              <option value="0.6">0.6x（極慢速，適合聽清促音與長音）</option>
+              <option value="0.8">0.8x（適中，零基礎推薦）</option>
+              <option value="1.0">1.0x（正常母語語速）</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="modal-pitch-range">聲線音調微調（Pitch）：<strong id="modal-pitch-val">1.0</strong></label>
+            <input id="modal-pitch-range" type="range" min="0.7" max="1.3" step="0.05" value="1.0" style="width:100%;" />
+            <p class="form-hint">0.7 偏低沉男聲感 ｜ 1.0 標準音調 ｜ 1.3 偏輕快活潑女聲</p>
+          </div>
+          <button id="test-voice-btn" class="btn btn-secondary">🔊 測試日文發音（こんにちは）</button>
+        </section>
+
+        <section class="settings-section">
+          <h3>🤖 Gemini AI 家教連線設定（選填）</h3>
+          <div class="form-group">
+            <label for="gemini-api-key">Gemini API Key</label>
+            <input id="gemini-api-key" type="password" class="text-input" placeholder="貼上你的 Gemini API Key（選填）" autocomplete="off" />
+            <p class="form-hint">
+              金鑰僅儲存在你的瀏覽器本機（LocalStorage），不會上傳至任何第三方伺服器。未填寫時仍可使用內建離線家教問答與所有語音課程。
+            </p>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h3>💾 學習資料管理（本機自動記憶）</h3>
+          <p class="form-hint" style="margin-top:0; margin-bottom:10px;">
+            系統會自動將學習進度保存在此裝置的瀏覽器中，關閉網頁也不會消失。如需在手機與平板間轉移進度，可使用下方備份功能：
+          </p>
+          <div class="btn-row">
+            <button id="export-progress-btn" class="btn btn-secondary btn-sm">📤 匯出進度備份</button>
+            <button id="import-progress-btn" class="btn btn-outline btn-sm">📥 匯入進度備份</button>
+            <input id="import-progress-file" type="file" accept=".json" class="hidden" />
+            <button id="reset-progress-btn" class="btn btn-danger-outline btn-sm">重置所有進度</button>
+          </div>
+        </section>
+      </div>
+      <div class="modal-footer">
+        <button id="save-settings-btn" class="btn btn-primary">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
